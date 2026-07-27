@@ -1,0 +1,917 @@
+{
+  "generated_at": "2026-07-26T20:44:09.892337",
+  "simulation_parameters": {
+    "carrier_delay_rates": {
+      "Amazon Logistics": 0.03,
+      "UPS": 0.08,
+      "FedEx": 0.1,
+      "USPS": 0.18,
+      "DHL": 0.22
+    },
+    "carrier_sla_thresholds": {
+      "Amazon Logistics": 97.0,
+      "UPS": 94.0,
+      "FedEx": 93.0,
+      "USPS": 88.0,
+      "DHL": 85.0
+    },
+    "carrier_carbon_kg": {
+      "Amazon Logistics": 2.1,
+      "UPS": 3.4,
+      "FedEx": 3.8,
+      "USPS": 4.2,
+      "DHL": 5.1
+    },
+    "lane_delay_modifiers": {
+      "SEA\u2192CHI": 0.35,
+      "LAX\u2192NYC": 0.12,
+      "DFW\u2192MIA": 0.1,
+      "CHI\u2192ATL": 0.09,
+      "NYC\u2192LAX": 0.11,
+      "MIA\u2192SEA": 0.14
+    },
+    "lane_eta_hours": {
+      "SEA\u2192CHI": 48,
+      "LAX\u2192NYC": 72,
+      "DFW\u2192MIA": 36,
+      "CHI\u2192ATL": 24,
+      "NYC\u2192LAX": 72,
+      "MIA\u2192SEA": 84
+    },
+    "lane_distances_miles": {
+      "SEA\u2192CHI": 2064,
+      "LAX\u2192NYC": 2789,
+      "DFW\u2192MIA": 1305,
+      "CHI\u2192ATL": 716,
+      "NYC\u2192LAX": 2789,
+      "MIA\u2192SEA": 3300
+    },
+    "shelf_life_days": {
+      "Frozen Foods": 30,
+      "Grocery": 14,
+      "Beverage": 60,
+      "Snacks": 45,
+      "Electronics": 1095,
+      "Apparel": 730,
+      "Household": 730,
+      "Pharma": 365
+    },
+    "base_return_rates": {
+      "Apparel": 0.28,
+      "Electronics": 0.12,
+      "Grocery": 0.08,
+      "Beverage": 0.05,
+      "Household": 0.15,
+      "Pharma": 0.06,
+      "Snacks": 0.04,
+      "Frozen Foods": 0.09
+    },
+    "cold_chain_categories": [
+      "Grocery",
+      "Beverage",
+      "Frozen Foods"
+    ],
+    "cold_chain_breach_prob": 0.12,
+    "at_risk_to_delayed_prob": 0.15,
+    "delayed_recovery_prob": 0.2,
+    "refund_thresholds": {
+      "returnless_max": 25,
+      "replacement_max": 100,
+      "replacement_delay_trigger_hours": 48,
+      "physical_return_delay_trigger_hours": 48
+    },
+    "financial_constants": {
+      "physical_return_processing_cost": 12,
+      "cold_chain_disposal_cost": 45,
+      "expedite_reroute_cost": 28
+    }
+  },
+  "amazon_benchmarks": {
+    "steady_state_otif": 97.5,
+    "peak_season_otif_floor": 89.0,
+    "avg_delay_hours_threshold": 18,
+    "exception_rate_steady": 2.1,
+    "exception_rate_peak": 8.4,
+    "last_mile_failure_steady": 3.2,
+    "last_mile_failure_peak": 11.8,
+    "return_rate_steady_min": 5,
+    "return_rate_steady_max": 8,
+    "return_rate_post_holiday_min": 15,
+    "return_rate_post_holiday_max": 20,
+    "returnless_refund_rate_steady": 35,
+    "returnless_refund_rate_peak": 50,
+    "avg_refund_initiation_steady_hrs": 24,
+    "avg_refund_initiation_peak_hrs": 12,
+    "annotated_events": [
+      {
+        "label": "Prime Day 2023",
+        "otif_impact": -34,
+        "description": "Last-mile spike 34%"
+      },
+      {
+        "label": "2021 Port Congestion",
+        "otif_impact": -18,
+        "description": "8-week lead time extension"
+      },
+      {
+        "label": "Amazon Logistics Launch",
+        "otif_impact": 8,
+        "description": "Carrier dependency reduced"
+      },
+      {
+        "label": "2022 Peak Season",
+        "otif_impact": -12,
+        "description": "Exception rate 8.4%"
+      }
+    ]
+  },
+  "seasonality": {
+    "Grocery": {
+      "Thanksgiving": 0.45
+    },
+    "Beverage": {
+      "Christmas": 0.38,
+      "Summer": 0.52
+    },
+    "Snacks": {
+      "Summer": 0.28
+    },
+    "Frozen Foods": {
+      "New Year": 0.22
+    }
+  },
+  "initial_kpis": {
+    "total_shipments": 340,
+    "on_track": 281,
+    "at_risk": 30,
+    "delayed": 20,
+    "critical": 9,
+    "otif_pct": 82.6,
+    "avg_delay_hours": 3.0,
+    "cold_chain_breaches": 3,
+    "revenue_at_risk": 12310.9,
+    "refund_liability": 81.17,
+    "avg_return_rate_pct": 13.0
+  },
+  "otif_by_carrier": [
+    {
+      "carrier": "Amazon Logistics",
+      "total": 65,
+      "on_time": 58,
+      "otif_pct": 89.2,
+      "avg_delay_hours": 1.8
+    },
+    {
+      "carrier": "FedEx",
+      "total": 76,
+      "on_time": 67,
+      "otif_pct": 88.2,
+      "avg_delay_hours": 1.6
+    },
+    {
+      "carrier": "UPS",
+      "total": 67,
+      "on_time": 58,
+      "otif_pct": 86.6,
+      "avg_delay_hours": 1.5
+    },
+    {
+      "carrier": "DHL",
+      "total": 67,
+      "on_time": 52,
+      "otif_pct": 77.6,
+      "avg_delay_hours": 4.7
+    },
+    {
+      "carrier": "USPS",
+      "total": 65,
+      "on_time": 46,
+      "otif_pct": 70.8,
+      "avg_delay_hours": 5.5
+    }
+  ],
+  "delay_by_lane": [
+    {
+      "lane": "NYC\u2192LAX",
+      "total": 49,
+      "avg_delay_hours": 6.3,
+      "delay_rate_pct": 22.4
+    },
+    {
+      "lane": "DFW\u2192MIA",
+      "total": 41,
+      "avg_delay_hours": 3.4,
+      "delay_rate_pct": 14.6
+    },
+    {
+      "lane": "MIA\u2192SEA",
+      "total": 65,
+      "avg_delay_hours": 3.0,
+      "delay_rate_pct": 21.5
+    },
+    {
+      "lane": "SEA\u2192CHI",
+      "total": 63,
+      "avg_delay_hours": 2.4,
+      "delay_rate_pct": 19.0
+    },
+    {
+      "lane": "CHI\u2192ATL",
+      "total": 64,
+      "avg_delay_hours": 2.0,
+      "delay_rate_pct": 9.4
+    },
+    {
+      "lane": "LAX\u2192NYC",
+      "total": 58,
+      "avg_delay_hours": 1.5,
+      "delay_rate_pct": 17.2
+    }
+  ],
+  "return_rate_by_category": [
+    {
+      "product_category": "Apparel",
+      "avg_return_rate_pct": 30.1,
+      "shipment_count": 39
+    },
+    {
+      "product_category": "Household",
+      "avg_return_rate_pct": 17.6,
+      "shipment_count": 57
+    },
+    {
+      "product_category": "Electronics",
+      "avg_return_rate_pct": 13.7,
+      "shipment_count": 31
+    },
+    {
+      "product_category": "Frozen Foods",
+      "avg_return_rate_pct": 12.0,
+      "shipment_count": 40
+    },
+    {
+      "product_category": "Beverage",
+      "avg_return_rate_pct": 10.1,
+      "shipment_count": 48
+    },
+    {
+      "product_category": "Grocery",
+      "avg_return_rate_pct": 9.2,
+      "shipment_count": 28
+    },
+    {
+      "product_category": "Pharma",
+      "avg_return_rate_pct": 6.9,
+      "shipment_count": 45
+    },
+    {
+      "product_category": "Snacks",
+      "avg_return_rate_pct": 5.7,
+      "shipment_count": 52
+    }
+  ],
+  "cold_chain_breaches": [
+    {
+      "carrier": "Amazon Logistics",
+      "lane": "LAX\u2192NYC",
+      "breach_count": 1,
+      "total": 6
+    },
+    {
+      "carrier": "DHL",
+      "lane": "NYC\u2192LAX",
+      "breach_count": 1,
+      "total": 6
+    },
+    {
+      "carrier": "UPS",
+      "lane": "NYC\u2192LAX",
+      "breach_count": 1,
+      "total": 5
+    },
+    {
+      "carrier": "Amazon Logistics",
+      "lane": "CHI\u2192ATL",
+      "breach_count": 0,
+      "total": 2
+    },
+    {
+      "carrier": "Amazon Logistics",
+      "lane": "DFW\u2192MIA",
+      "breach_count": 0,
+      "total": 3
+    },
+    {
+      "carrier": "Amazon Logistics",
+      "lane": "MIA\u2192SEA",
+      "breach_count": 0,
+      "total": 5
+    },
+    {
+      "carrier": "Amazon Logistics",
+      "lane": "NYC\u2192LAX",
+      "breach_count": 0,
+      "total": 1
+    },
+    {
+      "carrier": "Amazon Logistics",
+      "lane": "SEA\u2192CHI",
+      "breach_count": 0,
+      "total": 3
+    },
+    {
+      "carrier": "DHL",
+      "lane": "CHI\u2192ATL",
+      "breach_count": 0,
+      "total": 3
+    },
+    {
+      "carrier": "DHL",
+      "lane": "DFW\u2192MIA",
+      "breach_count": 0,
+      "total": 3
+    },
+    {
+      "carrier": "DHL",
+      "lane": "LAX\u2192NYC",
+      "breach_count": 0,
+      "total": 2
+    },
+    {
+      "carrier": "DHL",
+      "lane": "MIA\u2192SEA",
+      "breach_count": 0,
+      "total": 4
+    },
+    {
+      "carrier": "FedEx",
+      "lane": "CHI\u2192ATL",
+      "breach_count": 0,
+      "total": 3
+    },
+    {
+      "carrier": "FedEx",
+      "lane": "DFW\u2192MIA",
+      "breach_count": 0,
+      "total": 2
+    },
+    {
+      "carrier": "FedEx",
+      "lane": "LAX\u2192NYC",
+      "breach_count": 0,
+      "total": 2
+    },
+    {
+      "carrier": "FedEx",
+      "lane": "MIA\u2192SEA",
+      "breach_count": 0,
+      "total": 4
+    },
+    {
+      "carrier": "FedEx",
+      "lane": "NYC\u2192LAX",
+      "breach_count": 0,
+      "total": 3
+    },
+    {
+      "carrier": "FedEx",
+      "lane": "SEA\u2192CHI",
+      "breach_count": 0,
+      "total": 10
+    },
+    {
+      "carrier": "UPS",
+      "lane": "CHI\u2192ATL",
+      "breach_count": 0,
+      "total": 7
+    },
+    {
+      "carrier": "UPS",
+      "lane": "DFW\u2192MIA",
+      "breach_count": 0,
+      "total": 1
+    },
+    {
+      "carrier": "UPS",
+      "lane": "LAX\u2192NYC",
+      "breach_count": 0,
+      "total": 2
+    },
+    {
+      "carrier": "UPS",
+      "lane": "MIA\u2192SEA",
+      "breach_count": 0,
+      "total": 7
+    },
+    {
+      "carrier": "UPS",
+      "lane": "SEA\u2192CHI",
+      "breach_count": 0,
+      "total": 5
+    },
+    {
+      "carrier": "USPS",
+      "lane": "CHI\u2192ATL",
+      "breach_count": 0,
+      "total": 5
+    },
+    {
+      "carrier": "USPS",
+      "lane": "DFW\u2192MIA",
+      "breach_count": 0,
+      "total": 2
+    },
+    {
+      "carrier": "USPS",
+      "lane": "LAX\u2192NYC",
+      "breach_count": 0,
+      "total": 7
+    },
+    {
+      "carrier": "USPS",
+      "lane": "MIA\u2192SEA",
+      "breach_count": 0,
+      "total": 3
+    },
+    {
+      "carrier": "USPS",
+      "lane": "NYC\u2192LAX",
+      "breach_count": 0,
+      "total": 7
+    },
+    {
+      "carrier": "USPS",
+      "lane": "SEA\u2192CHI",
+      "breach_count": 0,
+      "total": 3
+    }
+  ],
+  "top_exceptions": [
+    {
+      "shipment_id": "SHP-100060",
+      "carrier": "USPS",
+      "lane": "MIA\u2192SEA",
+      "product_category": "Beverage",
+      "order_value": 129.37,
+      "planned_eta_hours": 84,
+      "actual_eta_hours": 147.1,
+      "delay_hours": 63.1,
+      "status": "Critical",
+      "temperature_status": "Compliant",
+      "shelf_life_remaining_days": 56.1
+    },
+    {
+      "shipment_id": "SHP-100281",
+      "carrier": "USPS",
+      "lane": "NYC\u2192LAX",
+      "product_category": "Beverage",
+      "order_value": 445.68,
+      "planned_eta_hours": 72,
+      "actual_eta_hours": 134.9,
+      "delay_hours": 62.9,
+      "status": "Critical",
+      "temperature_status": "Compliant",
+      "shelf_life_remaining_days": 56.1
+    },
+    {
+      "shipment_id": "SHP-100187",
+      "carrier": "DHL",
+      "lane": "DFW\u2192MIA",
+      "product_category": "Beverage",
+      "order_value": 260.23,
+      "planned_eta_hours": 36,
+      "actual_eta_hours": 96.7,
+      "delay_hours": 60.7,
+      "status": "Critical",
+      "temperature_status": "Compliant",
+      "shelf_life_remaining_days": 56.2
+    },
+    {
+      "shipment_id": "SHP-100001",
+      "carrier": "DHL",
+      "lane": "CHI\u2192ATL",
+      "product_category": "Electronics",
+      "order_value": 21.17,
+      "planned_eta_hours": 24,
+      "actual_eta_hours": 78.2,
+      "delay_hours": 54.2,
+      "status": "Critical",
+      "temperature_status": "Compliant",
+      "shelf_life_remaining_days": 1091.6
+    },
+    {
+      "shipment_id": "SHP-100184",
+      "carrier": "Amazon Logistics",
+      "lane": "SEA\u2192CHI",
+      "product_category": "Household",
+      "order_value": 103.32,
+      "planned_eta_hours": 48,
+      "actual_eta_hours": 101.5,
+      "delay_hours": 53.5,
+      "status": "Critical",
+      "temperature_status": "Compliant",
+      "shelf_life_remaining_days": 726.7
+    },
+    {
+      "shipment_id": "SHP-100295",
+      "carrier": "FedEx",
+      "lane": "CHI\u2192ATL",
+      "product_category": "Household",
+      "order_value": 222.03,
+      "planned_eta_hours": 24,
+      "actual_eta_hours": 74.5,
+      "delay_hours": 50.5,
+      "status": "Critical",
+      "temperature_status": "Compliant",
+      "shelf_life_remaining_days": 726.8
+    }
+  ],
+  "region_delay": [
+    {
+      "region": "Central",
+      "total_shipments": 127,
+      "avg_delay": 2.2,
+      "delayed_count": 7
+    },
+    {
+      "region": "East",
+      "total_shipments": 58,
+      "avg_delay": 1.5,
+      "delayed_count": 4
+    },
+    {
+      "region": "South",
+      "total_shipments": 41,
+      "avg_delay": 3.4,
+      "delayed_count": 4
+    },
+    {
+      "region": "West",
+      "total_shipments": 114,
+      "avg_delay": 4.4,
+      "delayed_count": 14
+    }
+  ],
+  "reorder_alerts": [
+    {
+      "fc_id": "FC-NYC",
+      "sku_category": "Electronics",
+      "stock_on_hand": 7,
+      "reorder_point": 61,
+      "safety_stock": 24,
+      "days_of_supply": 0.2,
+      "status": "Critical"
+    },
+    {
+      "fc_id": "FC-SEA",
+      "sku_category": "Grocery",
+      "stock_on_hand": 33,
+      "reorder_point": 72,
+      "safety_stock": 28,
+      "days_of_supply": 0.7,
+      "status": "Reorder"
+    },
+    {
+      "fc_id": "FC-LAX",
+      "sku_category": "Snacks",
+      "stock_on_hand": 19,
+      "reorder_point": 60,
+      "safety_stock": 24,
+      "days_of_supply": 0.7,
+      "status": "Critical"
+    },
+    {
+      "fc_id": "FC-NYC",
+      "sku_category": "Snacks",
+      "stock_on_hand": 75,
+      "reorder_point": 152,
+      "safety_stock": 60,
+      "days_of_supply": 1.3,
+      "status": "Reorder"
+    },
+    {
+      "fc_id": "FC-DFW",
+      "sku_category": "Frozen Foods",
+      "stock_on_hand": 36,
+      "reorder_point": 53,
+      "safety_stock": 21,
+      "days_of_supply": 1.8,
+      "status": "Reorder"
+    },
+    {
+      "fc_id": "FC-DFW",
+      "sku_category": "Electronics",
+      "stock_on_hand": 82,
+      "reorder_point": 152,
+      "safety_stock": 60,
+      "days_of_supply": 1.9,
+      "status": "Reorder"
+    },
+    {
+      "fc_id": "FC-CHI",
+      "sku_category": "Apparel",
+      "stock_on_hand": 111,
+      "reorder_point": 116,
+      "safety_stock": 46,
+      "days_of_supply": 1.9,
+      "status": "Reorder"
+    },
+    {
+      "fc_id": "FC-CHI",
+      "sku_category": "Snacks",
+      "stock_on_hand": 117,
+      "reorder_point": 144,
+      "safety_stock": 57,
+      "days_of_supply": 2.5,
+      "status": "Reorder"
+    },
+    {
+      "fc_id": "FC-CHI",
+      "sku_category": "Grocery",
+      "stock_on_hand": 87,
+      "reorder_point": 118,
+      "safety_stock": 47,
+      "days_of_supply": 2.8,
+      "status": "Reorder"
+    },
+    {
+      "fc_id": "FC-SEA",
+      "sku_category": "Household",
+      "stock_on_hand": 77,
+      "reorder_point": 85,
+      "safety_stock": 34,
+      "days_of_supply": 3.1,
+      "status": "Reorder"
+    },
+    {
+      "fc_id": "FC-CHI",
+      "sku_category": "Household",
+      "stock_on_hand": 136,
+      "reorder_point": 197,
+      "safety_stock": 78,
+      "days_of_supply": 3.2,
+      "status": "Reorder"
+    },
+    {
+      "fc_id": "FC-CHI",
+      "sku_category": "Pharma",
+      "stock_on_hand": 64,
+      "reorder_point": 142,
+      "safety_stock": 56,
+      "days_of_supply": 3.2,
+      "status": "Reorder"
+    },
+    {
+      "fc_id": "FC-MIA",
+      "sku_category": "Snacks",
+      "stock_on_hand": 84,
+      "reorder_point": 128,
+      "safety_stock": 51,
+      "days_of_supply": 3.4,
+      "status": "Reorder"
+    },
+    {
+      "fc_id": "FC-NYC",
+      "sku_category": "Pharma",
+      "stock_on_hand": 50,
+      "reorder_point": 63,
+      "safety_stock": 25,
+      "days_of_supply": 4.2,
+      "status": "Reorder"
+    },
+    {
+      "fc_id": "FC-LAX",
+      "sku_category": "Pharma",
+      "stock_on_hand": 129,
+      "reorder_point": 200,
+      "safety_stock": 80,
+      "days_of_supply": 5.6,
+      "status": "Reorder"
+    },
+    {
+      "fc_id": "FC-DFW",
+      "sku_category": "Apparel",
+      "stock_on_hand": 86,
+      "reorder_point": 89,
+      "safety_stock": 35,
+      "days_of_supply": 5.7,
+      "status": "Reorder"
+    },
+    {
+      "fc_id": "FC-CHI",
+      "sku_category": "Frozen Foods",
+      "stock_on_hand": 69,
+      "reorder_point": 79,
+      "safety_stock": 31,
+      "days_of_supply": 6.9,
+      "status": "Reorder"
+    }
+  ],
+  "refund_summary": [
+    {
+      "refund_type": "Physical Return",
+      "count": 5,
+      "total_cost": 60.0,
+      "avg_cost": 12.0
+    },
+    {
+      "refund_type": "Returnless Refund",
+      "count": 1,
+      "total_cost": 21.17,
+      "avg_cost": 21.17
+    }
+  ],
+  "carbon_by_carrier": [
+    {
+      "carrier": "Amazon Logistics",
+      "avg_carbon_kg": 4.8,
+      "total_carbon_kg": 311.86
+    },
+    {
+      "carrier": "UPS",
+      "avg_carbon_kg": 7.26,
+      "total_carbon_kg": 486.09
+    },
+    {
+      "carrier": "FedEx",
+      "avg_carbon_kg": 8.37,
+      "total_carbon_kg": 636.39
+    },
+    {
+      "carrier": "USPS",
+      "avg_carbon_kg": 9.75,
+      "total_carbon_kg": 634.02
+    },
+    {
+      "carrier": "DHL",
+      "avg_carbon_kg": 11.85,
+      "total_carbon_kg": 794.01
+    }
+  ],
+  "supplier_scorecard": [
+    {
+      "supplier_name": "GreenLeaf Organics",
+      "category": "Apparel",
+      "on_time_rate": 95.2,
+      "lead_time_avg": 4.3,
+      "defect_rate": 3.76,
+      "risk_tier": "Preferred",
+      "esg_score": 96.1,
+      "compliance_status": "Compliant",
+      "total_scorecard": 86.9
+    },
+    {
+      "supplier_name": "BioPharm Ltd",
+      "category": "Pharma",
+      "on_time_rate": 95.2,
+      "lead_time_avg": 6.1,
+      "defect_rate": 6.91,
+      "risk_tier": "Acceptable",
+      "esg_score": 74.5,
+      "compliance_status": "Compliant",
+      "total_scorecard": 82.6
+    },
+    {
+      "supplier_name": "Apex Manufacturing",
+      "category": "Electronics",
+      "on_time_rate": 83.9,
+      "lead_time_avg": 3.8,
+      "defect_rate": 6.84,
+      "risk_tier": "Acceptable",
+      "esg_score": 66.9,
+      "compliance_status": "Non-Compliant",
+      "total_scorecard": 81.9
+    },
+    {
+      "supplier_name": "HouseCraft Supply",
+      "category": "Frozen Foods",
+      "on_time_rate": 97.0,
+      "lead_time_avg": 11.0,
+      "defect_rate": 7.29,
+      "risk_tier": "Acceptable",
+      "esg_score": 89.0,
+      "compliance_status": "Compliant",
+      "total_scorecard": 81.7
+    },
+    {
+      "supplier_name": "StyleCraft Apparel",
+      "category": "Beverage",
+      "on_time_rate": 89.9,
+      "lead_time_avg": 8.8,
+      "defect_rate": 0.7,
+      "risk_tier": "Acceptable",
+      "esg_score": 76.6,
+      "compliance_status": "Non-Compliant",
+      "total_scorecard": 81.3
+    },
+    {
+      "supplier_name": "TechSource Co",
+      "category": "Grocery",
+      "on_time_rate": 95.5,
+      "lead_time_avg": 8.9,
+      "defect_rate": 2.25,
+      "risk_tier": "Acceptable",
+      "esg_score": 95.0,
+      "compliance_status": "Compliant",
+      "total_scorecard": 75.0
+    },
+    {
+      "supplier_name": "ColdPeak Logistics",
+      "category": "Household",
+      "on_time_rate": 92.8,
+      "lead_time_avg": 13.9,
+      "defect_rate": 6.92,
+      "risk_tier": "Acceptable",
+      "esg_score": 52.9,
+      "compliance_status": "Compliant",
+      "total_scorecard": 71.7
+    },
+    {
+      "supplier_name": "FastFab Industries",
+      "category": "Beverage",
+      "on_time_rate": 86.5,
+      "lead_time_avg": 12.6,
+      "defect_rate": 2.06,
+      "risk_tier": "Acceptable",
+      "esg_score": 61.3,
+      "compliance_status": "Non-Compliant",
+      "total_scorecard": 71.4
+    },
+    {
+      "supplier_name": "FreshFarm Co",
+      "category": "Electronics",
+      "on_time_rate": 87.1,
+      "lead_time_avg": 16.0,
+      "defect_rate": 3.37,
+      "risk_tier": "Acceptable",
+      "esg_score": 67.6,
+      "compliance_status": "Non-Compliant",
+      "total_scorecard": 70.8
+    },
+    {
+      "supplier_name": "ElectroHub Global",
+      "category": "Grocery",
+      "on_time_rate": 91.5,
+      "lead_time_avg": 17.3,
+      "defect_rate": 7.96,
+      "risk_tier": "At Risk",
+      "esg_score": 73.8,
+      "compliance_status": "Non-Compliant",
+      "total_scorecard": 66.7
+    },
+    {
+      "supplier_name": "PolarChain Cold Storage",
+      "category": "Apparel",
+      "on_time_rate": 78.7,
+      "lead_time_avg": 14.1,
+      "defect_rate": 2.71,
+      "risk_tier": "At Risk",
+      "esg_score": 66.8,
+      "compliance_status": "Non-Compliant",
+      "total_scorecard": 61.3
+    },
+    {
+      "supplier_name": "SnackWorld Inc",
+      "category": "Snacks",
+      "on_time_rate": 78.3,
+      "lead_time_avg": 17.9,
+      "defect_rate": 1.48,
+      "risk_tier": "Critical",
+      "esg_score": 88.7,
+      "compliance_status": "Non-Compliant",
+      "total_scorecard": 53.3
+    }
+  ],
+  "fill_rate_by_fc": [
+    {
+      "fc_id": "FC-LAX",
+      "avg_fill_rate": 78.6,
+      "critical_skus": 1
+    },
+    {
+      "fc_id": "FC-NYC",
+      "avg_fill_rate": 69.1,
+      "critical_skus": 1
+    },
+    {
+      "fc_id": "FC-DFW",
+      "avg_fill_rate": 67.4,
+      "critical_skus": 0
+    },
+    {
+      "fc_id": "FC-SEA",
+      "avg_fill_rate": 62.9,
+      "critical_skus": 0
+    },
+    {
+      "fc_id": "FC-MIA",
+      "avg_fill_rate": 61.5,
+      "critical_skus": 0
+    },
+    {
+      "fc_id": "FC-CHI",
+      "avg_fill_rate": 56.1,
+      "critical_skus": 0
+    }
+  ]
+}
